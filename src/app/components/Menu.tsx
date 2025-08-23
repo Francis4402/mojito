@@ -4,6 +4,7 @@ import { useRef, useState } from 'react';
 import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
 import { allCocktails } from './constants';
+import Image from 'next/image';
 
 const Menu = () => {
     const contentRef = useRef<HTMLDivElement | null>(null);
@@ -39,8 +40,8 @@ const Menu = () => {
 
     return (
         <section id="menu" aria-labelledby="menu-heading">
-            <img src="/images/slider-left-leaf.png" alt="left-leaf" id="m-left-leaf" />
-            <img src="/images/slider-right-leaf.png" alt="right-leaf" id="m-right-leaf" />
+            <Image src="/images/slider-left-leaf.png" width={500} height={500} alt="left-leaf" id="m-left-leaf" />
+            <Image src="/images/slider-right-leaf.png" width={500} height={500} alt="right-leaf" id="m-right-leaf" />
             
             <h2 id="menu-heading" className="sr-only">
                 Cocktail Menu
@@ -67,17 +68,17 @@ const Menu = () => {
                 <div className="arrows">
                 <button className="text-left" onClick={() => goToSlide(currentIndex - 1)}>
                     <span>{prevCocktail.name}</span>
-                    <img src="/images/right-arrow.png" alt="right-arrow" aria-hidden="true" />
+                    <Image src="/images/right-arrow.png" width={35} height={35} alt="right-arrow" aria-hidden="true" />
                 </button>
                 
                 <button className="text-left" onClick={() => goToSlide(currentIndex + 1)}>
                     <span>{nextCocktail.name}</span>
-                    <img src="/images/left-arrow.png" alt="left-arrow" aria-hidden="true" />
+                    <Image src="/images/left-arrow.png" width={35} height={35} alt="left-arrow" aria-hidden="true" />
                 </button>
                 </div>
                 
                 <div className="cocktail">
-                <img src={currentCocktail.image} className="object-contain"/>
+                    <Image src={currentCocktail.image} width={500} height={500} className="object-contain" alt='i' />
                 </div>
                 
                 <div className="recipe">

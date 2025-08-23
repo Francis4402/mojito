@@ -6,6 +6,7 @@ import { SplitText } from "gsap/SplitText";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useRef } from "react";
 import { useMediaQuery } from "react-responsive";
+import Image from "next/image";
 
 // Register plugins
 gsap.registerPlugin(SplitText, ScrollTrigger);
@@ -56,7 +57,7 @@ const HeroSection = () => {
         const startValue = isMobile ? "top 50%" : "center 60%";
         const endValue = isMobile ? "120% top" : "bottom top";
 
-        let tl = gsap.timeline({
+        const tl = gsap.timeline({
             scrollTrigger: {
                 trigger: "video",
                 start: startValue,
@@ -96,20 +97,23 @@ const HeroSection = () => {
             <section id="hero" className="noisy">
                 <h1 className="title">MOJITO</h1>
 
-                <img
+                <Image
                     src="/images/hero-left-leaf.png"
                     alt="left-leaf"
+                    width={500}
+                    height={500}
                     className="left-leaf"
                 />
-                <img
+                <Image
                     src="/images/hero-right-leaf.png"
                     alt="right-leaf"
+                    width={500}
+                    height={500}
                     className="right-leaf"
                 />
 
                 <div className="body">
                     
-
                     <div className="content">
                         <div className="space-y-5 hidden md:block">
                             <p>Cool. Crisp. Classic.</p>

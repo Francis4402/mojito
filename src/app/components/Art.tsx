@@ -4,6 +4,7 @@ import gsap from 'gsap';
 import { useMediaQuery } from 'react-responsive'
 import { useGSAP } from '@gsap/react'
 import { featureLists, goodLists } from './constants';
+import Image from 'next/image';
 
 
 const Art = () => {
@@ -37,16 +38,17 @@ const Art = () => {
 		 <ul className="space-y-4 will-fade">
 			{goodLists.map((feature, index) => (
 			 <li key={index} className="flex items-center gap-2">
-				<img src="/images/check.png" alt="check" />
+				<Image src="/images/check.png" width={15} height={15} alt="check" />
 				<p>{feature}</p>
 			 </li>
 			))}
 		 </ul>
 		 
 		 <div className="cocktail-img">
-			<img
+			<Image
 				src="/images/under-img.jpg"
 				alt="cocktail"
+				width={500} height={500}
 				className="abs-center masked-img size-full object-contain"
 			/>
 		 </div>
@@ -54,7 +56,7 @@ const Art = () => {
 		 <ul className="space-y-4 will-fade">
 			{featureLists.map((feature, index) => (
 			 <li key={index} className="flex items-center justify-start gap-2">
-				<img src="/images/check.png" alt="check" />
+				<Image src="/images/check.png" width={15} height={15} alt="check" />
 				<p className="md:w-fit w-60">{feature}</p>
 			 </li>
 			))}

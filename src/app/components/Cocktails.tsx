@@ -3,6 +3,7 @@
 import { useGSAP } from '@gsap/react'
 import gsap from 'gsap'
 import { cocktailLists, mockTailLists } from './constants'
+import Image from 'next/image'
 
 
 const Cocktails = () => {
@@ -26,8 +27,8 @@ const Cocktails = () => {
     })
   return (
     <section id="cocktails" className="noisy">
-	 <img src="/images/cocktail-left-leaf.png" alt="l-leaf" id="c-left-leaf" />
-	 <img src="/images/cocktail-right-leaf.png" alt="r-leaf" id="c-right-leaf" />
+	 <Image src="/images/cocktail-left-leaf.png" width={500} height={500} alt="l-leaf" id="c-left-leaf" />
+	 <Image src="/images/cocktail-right-leaf.png" width={500} height={500} alt="r-leaf" id="c-right-leaf" />
 	 
 	 <div className="list">
 		<div className="popular">
